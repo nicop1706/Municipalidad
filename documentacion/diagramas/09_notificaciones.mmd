@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant E as Evento (cambio de estado, observación, vencimiento)
+  participant N as Servicio de notificaciones
+  participant BD as MySQL
+  participant C as Servicio de correo
+  participant U as Usuario / Ciudadano
+  E->>N: notificar(evento, destinatario)
+  N->>BD: INSERT notificación interna/portal
+  N-->>U: Visible en el centro de notificaciones
+  alt El destinatario tiene correo
+    N->>C: enviar(correo)
+    alt SMTP configurado
+      C-->>N: enviado o fallido (error real)
+    else Sin SMTP
+      C-->>N: omitido (no se simula el envío)
+    end
+    N->>BD: INSERT registro de correo con el resultado real
+  end
+  Note over N,BD: Vigilancia horaria: avisos por vencer y retrasados,<br/>sin repetir en 24 h
