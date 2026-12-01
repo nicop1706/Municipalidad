@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph Cliente
+    N[Navegador<br/>React + TypeScript + Tailwind]
+  end
+  subgraph Docker["Docker Compose · red_interna"]
+    F[frontend<br/>nginx :80]
+    B[backend<br/>Express + TypeScript :4000<br/>JWT · zod · Swagger]
+    M[motor_ml<br/>FastAPI + scikit-learn :8000<br/>OCR Tesseract]
+    D[(mysql 8<br/>datos_mysql)]
+    A[/almacenamiento<br/>documentos y currículos/]
+    O[/modelos_ml<br/>modelos joblib/]
+  end
+  S[Servidor SMTP<br/>opcional]
+  N -->|HTTPS 8080| F
+  F -->|/api/* proxy| B
+  B -->|SQL parametrizado| D
+  B -->|REST + clave interna| M
+  M -->|lectura de trámites finalizados| D
+  B --- A
+  M --- O
+  B -.->|correo si está configurado| S
