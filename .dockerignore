@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+.env
+.git
+frontend
+backend/pruebas
+aprendizaje_automatico/pruebas
+aprendizaje_automatico/modelos/*
+aprendizaje_automatico/datos/*
+almacenamiento
+documentacion
+postman

@@ -1,0 +1,314 @@
+erDiagram
+  roles {
+    TINYINT id PK
+    VARCHAR codigo
+    VARCHAR nombre
+    VARCHAR descripcion
+  }
+  permisos {
+    SMALLINT id PK
+    VARCHAR codigo
+    VARCHAR descripcion
+  }
+  roles_permisos {
+    TINYINT rol_id FK
+    SMALLINT permiso_id FK
+  }
+  usuarios {
+    INT id PK
+    VARCHAR correo
+    VARCHAR contrasena_hash
+    VARCHAR nombres
+    VARCHAR apellidos
+    TINYINT activo
+    TINYINT intentos_fallidos
+    DATETIME bloqueado_hasta
+  }
+  usuarios_roles {
+    INT usuario_id FK
+    TINYINT rol_id FK
+  }
+  tokens_recuperacion {
+    INT id PK
+    INT usuario_id FK
+    CHAR token_hash
+    DATETIME expira_en
+    TINYINT usado
+    TIMESTAMP creado_en
+  }
+  areas {
+    SMALLINT id PK
+    VARCHAR nombre
+    VARCHAR sigla
+    VARCHAR descripcion
+    INT jefe_usuario_id FK
+    SMALLINT capacidad_diaria
+    TINYINT activa
+  }
+  trabajadores {
+    INT id PK
+    INT usuario_id FK
+    SMALLINT area_id FK
+    VARCHAR nombres
+    VARCHAR apellidos
+    VARCHAR documento_identidad
+    VARCHAR cargo
+    VARCHAR correo
+  }
+  ciudadanos {
+    INT id PK
+    INT usuario_id FK
+    ENUM tipo_documento
+    VARCHAR numero_documento
+    VARCHAR nombres
+    VARCHAR apellidos
+    VARCHAR correo
+    VARCHAR telefono
+  }
+  categorias_tramites {
+    SMALLINT id PK
+    VARCHAR nombre
+    VARCHAR descripcion
+    SMALLINT area_id FK
+    SMALLINT plazo_dias
+    TINYINT complejidad_base
+    TINYINT documentos_requeridos
+    TINYINT activa
+  }
+  tramites {
+    INT id PK
+    VARCHAR codigo
+    CHAR codigo_seguimiento
+    INT ciudadano_id FK
+    SMALLINT categoria_id FK
+    SMALLINT area_id FK
+    INT trabajador_id FK
+    VARCHAR asunto
+  }
+  historial_tramites {
+    BIGINT id PK
+    INT tramite_id FK
+    INT usuario_id FK
+    VARCHAR accion
+    VARCHAR estado_anterior
+    VARCHAR estado_nuevo
+    VARCHAR detalle
+    TINYINT visible_ciudadano
+  }
+  asignaciones {
+    INT id PK
+    INT tramite_id FK
+    INT trabajador_id FK
+    INT asignado_por FK
+    VARCHAR motivo
+    TINYINT vigente
+    TIMESTAMP fecha_asignacion
+  }
+  documentos {
+    INT id PK
+    INT tramite_id FK
+    VARCHAR tipo_documento
+    VARCHAR clasificacion_automatica
+    VARCHAR nombre_original
+    VARCHAR nombre_almacenado
+    VARCHAR mime
+    INT tamano_bytes
+  }
+  notificaciones {
+    BIGINT id PK
+    INT usuario_id FK
+    VARCHAR destinatario_correo
+    INT tramite_id FK
+    VARCHAR evento
+    VARCHAR titulo
+    VARCHAR mensaje
+    ENUM canal
+  }
+  auditoria {
+    BIGINT id PK
+    INT usuario_id
+    VARCHAR usuario_correo
+    VARCHAR accion
+    VARCHAR entidad
+    VARCHAR entidad_id
+    JSON cambios
+    VARCHAR direccion_ip
+  }
+  configuracion {
+    VARCHAR clave
+    VARCHAR valor
+    VARCHAR descripcion
+    TIMESTAMP actualizado_en
+  }
+  encuestas_satisfaccion {
+    INT id PK
+    INT tramite_id FK
+    TINYINT puntaje
+    VARCHAR comentario
+    TIMESTAMP creado_en
+  }
+  modelos_ml {
+    INT id PK
+    VARCHAR nombre
+    VARCHAR version
+    VARCHAR algoritmo
+    ENUM origen_datos
+    INT filas_entrenamiento
+    JSON metricas
+    TINYINT activo
+  }
+  predicciones_ml {
+    BIGINT id PK
+    INT tramite_id FK
+    INT modelo_id FK
+    DECIMAL dias_estimados
+    ENUM prioridad_sugerida
+    DECIMAL riesgo_retraso
+    TINYINT es_anomalia
+    JSON motivos_anomalia
+  }
+  convocatorias {
+    INT id PK
+    VARCHAR codigo
+    VARCHAR puesto
+    SMALLINT area_id FK
+    TEXT descripcion
+    VARCHAR formacion_requerida
+    TINYINT anios_experiencia_minimos
+    TINYINT vacantes
+  }
+  habilidades {
+    INT id PK
+    VARCHAR nombre
+    ENUM categoria
+  }
+  requisitos_convocatoria {
+    INT id PK
+    INT convocatoria_id FK
+    ENUM tipo
+    VARCHAR descripcion
+    TINYINT obligatorio
+    TINYINT peso
+  }
+  postulantes {
+    INT id PK
+    INT usuario_id FK
+    ENUM tipo_documento
+    VARCHAR numero_documento
+    VARCHAR nombres
+    VARCHAR apellidos
+    VARCHAR correo
+    VARCHAR telefono
+  }
+  curriculos {
+    INT id PK
+    INT postulante_id FK
+    INT convocatoria_id FK
+    VARCHAR nombre_original
+    VARCHAR nombre_almacenado
+    VARCHAR mime
+    INT tamano_bytes
+    CHAR hash_sha256
+  }
+  postulaciones {
+    INT id PK
+    INT postulante_id FK
+    INT convocatoria_id FK
+    INT curriculo_id FK
+    ENUM estado
+    TIMESTAMP creado_en
+    TIMESTAMP actualizado_en
+  }
+  postulante_habilidades {
+    INT postulante_id FK
+    INT habilidad_id FK
+    ENUM origen
+  }
+  resultados_ml {
+    INT id PK
+    INT curriculo_id FK
+    INT convocatoria_id FK
+    DECIMAL porcentaje_coincidencia
+    DECIMAL similitud_tfidf
+    VARCHAR formacion_encontrada
+    DECIMAL anios_experiencia_detectados
+    JSON habilidades_identificadas
+  }
+  evaluaciones_curriculos {
+    INT id PK
+    INT postulacion_id FK
+    INT evaluador_id FK
+    TINYINT puntaje
+    ENUM recomendacion
+    TEXT observaciones
+    TIMESTAMP creado_en
+  }
+  entrevistas {
+    INT id PK
+    INT postulacion_id FK
+    INT entrevistador_id FK
+    DATETIME fecha_hora
+    VARCHAR lugar
+    ENUM resultado
+    TEXT observaciones
+  }
+  historial_seleccion {
+    BIGINT id PK
+    INT postulacion_id FK
+    INT usuario_id FK
+    VARCHAR estado_anterior
+    VARCHAR estado_nuevo
+    VARCHAR observacion
+    TIMESTAMP fecha
+  }
+  migraciones_aplicadas {
+    VARCHAR nombre
+    TIMESTAMP aplicada_en
+  }
+  roles ||--o{ roles_permisos : "rol_id"
+  permisos ||--o{ roles_permisos : "permiso_id"
+  usuarios ||--o{ usuarios_roles : "usuario_id"
+  roles ||--o{ usuarios_roles : "rol_id"
+  usuarios ||--o{ tokens_recuperacion : "usuario_id"
+  usuarios ||--o{ areas : "jefe_usuario_id"
+  usuarios ||--o{ trabajadores : "usuario_id"
+  areas ||--o{ trabajadores : "area_id"
+  usuarios ||--o{ ciudadanos : "usuario_id"
+  areas ||--o{ categorias_tramites : "area_id"
+  ciudadanos ||--o{ tramites : "ciudadano_id"
+  categorias_tramites ||--o{ tramites : "categoria_id"
+  areas ||--o{ tramites : "area_id"
+  trabajadores ||--o{ tramites : "trabajador_id"
+  usuarios ||--o{ tramites : "creado_por"
+  tramites ||--o{ historial_tramites : "tramite_id"
+  usuarios ||--o{ historial_tramites : "usuario_id"
+  tramites ||--o{ asignaciones : "tramite_id"
+  trabajadores ||--o{ asignaciones : "trabajador_id"
+  usuarios ||--o{ asignaciones : "asignado_por"
+  tramites ||--o{ documentos : "tramite_id"
+  documentos ||--o{ documentos : "documento_origen_id"
+  usuarios ||--o{ documentos : "subido_por"
+  usuarios ||--o{ notificaciones : "usuario_id"
+  tramites ||--o{ notificaciones : "tramite_id"
+  tramites ||--o{ encuestas_satisfaccion : "tramite_id"
+  tramites ||--o{ predicciones_ml : "tramite_id"
+  modelos_ml ||--o{ predicciones_ml : "modelo_id"
+  areas ||--o{ convocatorias : "area_id"
+  usuarios ||--o{ convocatorias : "creado_por"
+  convocatorias ||--o{ requisitos_convocatoria : "convocatoria_id"
+  usuarios ||--o{ postulantes : "usuario_id"
+  postulantes ||--o{ curriculos : "postulante_id"
+  convocatorias ||--o{ curriculos : "convocatoria_id"
+  postulantes ||--o{ postulaciones : "postulante_id"
+  convocatorias ||--o{ postulaciones : "convocatoria_id"
+  curriculos ||--o{ postulaciones : "curriculo_id"
+  postulantes ||--o{ postulante_habilidades : "postulante_id"
+  habilidades ||--o{ postulante_habilidades : "habilidad_id"
+  curriculos ||--o{ resultados_ml : "curriculo_id"
+  convocatorias ||--o{ resultados_ml : "convocatoria_id"
+  postulaciones ||--o{ evaluaciones_curriculos : "postulacion_id"
+  usuarios ||--o{ evaluaciones_curriculos : "evaluador_id"
+  postulaciones ||--o{ entrevistas : "postulacion_id"
+  usuarios ||--o{ entrevistas : "entrevistador_id"
+  postulaciones ||--o{ historial_seleccion : "postulacion_id"
+  usuarios ||--o{ historial_seleccion : "usuario_id"
