@@ -1,0 +1,24 @@
+stateDiagram-v2
+  [*] --> registrado: Presentación
+  registrado --> pendiente_revision
+  registrado --> en_evaluacion
+  registrado --> observado: observación obligatoria
+  registrado --> rechazado: observación obligatoria
+  pendiente_revision --> en_evaluacion
+  pendiente_revision --> observado
+  pendiente_revision --> rechazado
+  en_evaluacion --> observado
+  en_evaluacion --> aprobado
+  en_evaluacion --> rechazado
+  observado --> pendiente_subsanacion
+  observado --> rechazado
+  pendiente_subsanacion --> en_evaluacion: documento subsanado
+  pendiente_subsanacion --> observado
+  pendiente_subsanacion --> rechazado
+  aprobado --> finalizado
+  rechazado --> finalizado
+  finalizado --> [*]
+  note right of registrado
+    Asignación automática al trabajador
+    con menor carga del área
+  end note
