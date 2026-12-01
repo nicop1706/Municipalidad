@@ -1,0 +1,16 @@
+flowchart TD
+  A[Convocatoria con requisitos] --> C
+  B[Currículo PDF/DOCX] --> T[Extracción de texto<br/>+ OCR si es escaneado]
+  T --> E[Extracción por diccionarios y expresiones:<br/>formación, experiencia, habilidades,<br/>certificaciones, idiomas]
+  E --> C[Evaluador tfidf-coseno-v1]
+  C --> S1[40 % similitud TF-IDF / coseno]
+  C --> S2[60 % cumplimiento ponderado de requisitos]
+  S1 --> R[Porcentaje de COINCIDENCIA<br/>no es probabilidad de contratación]
+  S2 --> R
+  R --> L{¿Falla un requisito obligatorio?}
+  L -- Sí --> TOPE[Tope 69 %]
+  L -- No --> OK[Sin tope]
+  TOPE --> H
+  OK --> H[Evaluación humana obligatoria]
+  H --> D[Persona decide preselección y selección]
+  N[Sin atributos personales:<br/>sexo, edad, estado civil...] -.-> C
