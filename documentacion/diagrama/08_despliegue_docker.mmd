@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph host[Servidor / equipo anfitrión]
+    subgraph red[red_interna · bridge]
+      fe[frontend :80]
+      be[backend :4000]
+      ml[motor_ml :8000]
+      db[(mysql :3306<br/>sin puerto publicado)]
+    end
+    v1[(datos_mysql)]
+    v2[(almacenamiento)]
+    v3[(modelos_ml)]
+  end
+  db --- v1
+  be --- v2
+  ml --- v3
+  fe -. depende de .-> be
+  be -. depende de .-> db
+  be -. depende de .-> ml
+  ml -. depende de .-> db
+  u([Usuario]) -->|8080| fe
+  dev([Desarrollador]) -.->|4000 / 8000 opcional| be
