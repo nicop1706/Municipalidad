@@ -1,0 +1,51 @@
+{
+  "name": "municipal-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de MUNICIPAL AI (gestión documental, trámites y selección de currículos)",
+  "main": "dist/servidor.js",
+  "scripts": {
+    "desarrollo": "tsx watch src/servidor.ts",
+    "compilar": "tsc -p tsconfig.json",
+    "iniciar": "node dist/servidor.js",
+    "migrar": "tsx src/utilidades/ejecutar_migraciones.ts",
+    "sembrar": "tsx src/utilidades/sembrar_demo.ts",
+    "sembrar:produccion": "node dist/utilidades/sembrar_demo.js",
+    "migrar:produccion": "node dist/utilidades/ejecutar_migraciones.js",
+    "respaldo": "node dist/utilidades/respaldo.js",
+    "probar": "vitest run",
+    "verificar_tipos": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^6.9.14",
+    "pdfkit": "^0.15.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/multer": "^1.4.11",
+    "@types/node": "^22.5.0",
+    "@types/nodemailer": "^6.4.15",
+    "@types/pdfkit": "^0.13.4",
+    "@types/supertest": "^6.0.2",
+    "@types/swagger-ui-express": "^4.1.6",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

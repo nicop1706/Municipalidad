@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Jost', system-ui, 'Segoe UI', Roboto, sans-serif; }
+  body { @apply bg-superficie text-institucional-800 antialiased; }
+  h1 { @apply text-xl font-semibold text-institucional-800; }
+  h2 { @apply text-base font-semibold text-institucional-800; }
+  :focus-visible { @apply outline-none ring-2 ring-institucional-500 ring-offset-1; }
+}
+
+@layer components {
+  .tarjeta { @apply rounded-[22px] border border-white bg-white p-5 shadow-sm; }
+  .campo { @apply w-full rounded-xl border border-institucional-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-institucional-500 disabled:bg-gray-100 disabled:text-gray-500; }
+  .etiqueta { @apply mb-1 block text-sm font-medium text-gray-700; }
+  .boton { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .boton-primario { @apply boton bg-oro-500 text-institucional-900 hover:bg-oro-400; }
+  .boton-oscuro { @apply boton bg-institucional-600 text-white hover:bg-institucional-700; }
+  .boton-secundario { @apply boton border border-institucional-200 bg-white text-institucional-700 hover:bg-institucional-50; }
+  .boton-peligro { @apply boton bg-red-600 text-white hover:bg-red-700; }
+  .boton-enlace { @apply inline-flex items-center gap-1 text-sm font-medium text-institucional-600 hover:text-institucional-800 hover:underline; }
+  .tabla { @apply w-full text-left text-sm; }
+  .tabla th { @apply whitespace-nowrap bg-institucional-50 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-institucional-700 first:rounded-l-xl last:rounded-r-xl; }
+  .tabla td { @apply border-b border-dashed border-institucional-100 px-4 py-3.5 align-middle; }
+  .tabla td:first-child { @apply font-medium; }
+  .tabla .boton-enlace { @apply whitespace-nowrap rounded-full bg-institucional-50 px-3 py-1 text-[13px] no-underline hover:bg-institucional-100 hover:no-underline; }
+  .tabla tbody tr:hover { @apply bg-institucional-50/60; }
+  .tabla tbody tr:last-child td { @apply border-b-0; }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv_ml/
+almacenamiento/*
+!almacenamiento/.gitkeep
+aprendizaje_automatico/modelos/*
+!aprendizaje_automatico/modelos/.gitkeep
+aprendizaje_automatico/datos/*
+!aprendizaje_automatico/datos/.gitkeep
+coverage/
