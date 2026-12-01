@@ -1,0 +1,17 @@
+flowchart LR
+  H[(Trámites finalizados<br/>reales)] --> Q{¿≥ 150 filas reales?}
+  Q -- Sí --> R[Entrenamiento con datos reales]
+  Q -- No --> S[Datos sintéticos<br/>etiquetados sintetico_demostracion]
+  R --> M1
+  S --> M1
+  subgraph M1[Modelos]
+    T[Tiempo de atención<br/>Ridge / RandomForest / GBR<br/>mejor MAE en CV]
+    RR[Riesgo de retraso<br/>RandomForest · GroupKFold]
+    P[Prioridad<br/>RandomForest sobre política<br/>institucional transparente]
+    AN[Anomalías<br/>IsolationForest + reglas]
+  end
+  M1 --> V[(Modelos joblib + métricas<br/>modelos_ml)]
+  V --> I[Inferencia por lote]
+  I --> BD[(predicciones)]
+  BD --> UI[Bandeja priorizada<br/>sugerencia, no decisión]
+  UI --> HUM[Persona decide<br/>y puede cambiar con justificación]
