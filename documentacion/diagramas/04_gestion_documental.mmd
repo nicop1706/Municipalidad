@@ -1,0 +1,16 @@
+flowchart TD
+  A[Carga de archivo] --> B{Firma real<br/>PDF · PNG · JPG · DOCX?}
+  B -- No --> X[Rechazo 400]
+  B -- Sí --> C{Tamaño máximo<br/>10 MB?}
+  C -- No --> X
+  C -- Sí --> D[SHA-256 y nombre aleatorio]
+  D --> E[Guardado en almacenamiento]
+  E --> F[Motor ML: extracción de texto]
+  F --> G{PDF con texto?}
+  G -- No --> H[OCR Tesseract]
+  G -- Sí --> I[Texto del PDF]
+  H --> J[Clasificación por palabras clave]
+  I --> J
+  J --> K[Detección de duplicados por hash]
+  K --> L[Versión nueva si el documento ya existía]
+  L --> M[Registro + auditoría + historial]
