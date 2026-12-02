@@ -1,4 +1,4 @@
-# Documentación técnica — MUNICIPAL AI
+# Documentación técnica — Municipalidad de Yau
 
 Diagramas: `diagramas/01_arquitectura.svg` … `09_notificaciones.svg` (fuentes `.mmd`).
 

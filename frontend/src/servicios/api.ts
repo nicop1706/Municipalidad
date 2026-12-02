@@ -1,5 +1,5 @@
 /** Cliente HTTP de la API. Adjunta el token JWT y normaliza los errores en español. */
-const CLAVE_TOKEN = 'municipal_ai_token';
+const CLAVE_TOKEN = 'muni_yau_token';
 
 export class ErrorDeApi extends Error {
   constructor(public estado: number, mensaje: string, public detalles: { campo: string; mensaje: string }[] = []) {

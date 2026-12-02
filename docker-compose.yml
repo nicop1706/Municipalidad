@@ -1,16 +1,16 @@
-# MUNICIPAL AI — orquestación completa. Uso: docker compose up --build -d
+# Municipalidad de Yau — orquestación completa. Uso: docker compose up --build -d
 # Las contraseñas y secretos se leen del archivo .env (ver .env.example); no están versionados.
-name: municipal_ai
+name: muni_yau
 
 services:
   mysql:
     image: mysql:8.0
-    container_name: municipal_ai_mysql
+    container_name: muni_yau_mysql
     restart: unless-stopped
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--default-time-zone=+00:00"]
     environment:
       MYSQL_ROOT_PASSWORD: ${BD_CONTRASENA_ROOT:?defina BD_CONTRASENA_ROOT en .env}
-      MYSQL_DATABASE: ${BD_NOMBRE:-municipal_ai}
+      MYSQL_DATABASE: ${BD_NOMBRE:-muni_yau}
       MYSQL_USER: ${BD_USUARIO:-muni}
       MYSQL_PASSWORD: ${BD_CONTRASENA:?defina BD_CONTRASENA en .env}
     volumes:
@@ -27,14 +27,14 @@ services:
     build:
       context: .
       dockerfile: aprendizaje_automatico/Dockerfile
-    container_name: municipal_ai_ml
+    container_name: muni_yau_ml
     restart: unless-stopped
     depends_on:
       mysql:
         condition: service_healthy
     environment:
       BD_SERVIDOR: mysql
-      BD_NOMBRE: ${BD_NOMBRE:-municipal_ai}
+      BD_NOMBRE: ${BD_NOMBRE:-muni_yau}
       BD_USUARIO: ${BD_USUARIO:-muni}
       BD_CONTRASENA: ${BD_CONTRASENA}
       ML_CLAVE_INTERNA: ${ML_CLAVE_INTERNA:-}
@@ -54,7 +54,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: municipal_ai_backend
+    container_name: muni_yau_backend
     restart: unless-stopped
     depends_on:
       mysql:
@@ -65,7 +65,7 @@ services:
       NODE_ENV: production
       PUERTO_BACKEND: 4000
       BD_SERVIDOR: mysql
-      BD_NOMBRE: ${BD_NOMBRE:-municipal_ai}
+      BD_NOMBRE: ${BD_NOMBRE:-muni_yau}
       BD_USUARIO: ${BD_USUARIO:-muni}
       BD_CONTRASENA: ${BD_CONTRASENA}
       JWT_SECRETO: ${JWT_SECRETO:?defina JWT_SECRETO en .env}
@@ -81,7 +81,7 @@ services:
       SMTP_PUERTO: ${SMTP_PUERTO:-587}
       SMTP_USUARIO: ${SMTP_USUARIO:-}
       SMTP_CONTRASENA: ${SMTP_CONTRASENA:-}
-      SMTP_REMITENTE: ${SMTP_REMITENTE:-no-responder@municipal-ai.local}
+      SMTP_REMITENTE: ${SMTP_REMITENTE:-no-responder@muni-yau.local}
       DIRECTORIO_ALMACENAMIENTO: /app/almacenamiento
     volumes:
       - almacenamiento:/app/almacenamiento
@@ -98,7 +98,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: municipal_ai_frontend
+    container_name: muni_yau_frontend
     restart: unless-stopped
     depends_on:
       backend:

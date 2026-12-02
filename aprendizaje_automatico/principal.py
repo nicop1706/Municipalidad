@@ -1,4 +1,4 @@
-"""API FastAPI del motor de Machine Learning de MUNICIPAL AI (uso interno: solo el backend debe consumirla)."""
+"""API FastAPI del motor de Machine Learning de Municipalidad de Yau (uso interno: solo el backend debe consumirla)."""
 from __future__ import annotations
 
 import hmac
@@ -19,7 +19,7 @@ from seleccion_curriculos.extraccion_curriculo import extraer_datos
 TAMANO_MAXIMO = 12 * 1024 * 1024
 _bloqueo_entrenamiento = threading.Lock()
 
-app = FastAPI(title="MUNICIPAL AI - Motor de Machine Learning", version="1.0.0", description="Servicios internos de predicción de trámites, procesamiento documental y selección de currículos.")
+app = FastAPI(title="Municipalidad de Yau - Motor de Machine Learning", version="1.0.0", description="Servicios internos de predicción de trámites, procesamiento documental y selección de currículos.")
 
 
 def verificar_clave(x_clave_interna: str | None = Header(default=None)) -> None:

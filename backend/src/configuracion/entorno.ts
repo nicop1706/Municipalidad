@@ -32,7 +32,7 @@ export const entorno = {
   baseDatos: {
     servidor: texto('BD_SERVIDOR', 'localhost'),
     puerto: entero('BD_PUERTO', 3306),
-    nombre: texto('BD_NOMBRE', 'municipal_ai'),
+    nombre: texto('BD_NOMBRE', 'muni_yau'),
     usuario: texto('BD_USUARIO', 'muni'),
     contrasena: process.env.BD_CONTRASENA ?? '',
     limiteConexiones: entero('BD_LIMITE_CONEXIONES', 10),
@@ -62,7 +62,7 @@ export const entorno = {
     puerto: entero('SMTP_PUERTO', 587),
     usuario: process.env.SMTP_USUARIO ?? '',
     contrasena: process.env.SMTP_CONTRASENA ?? '',
-    remitente: process.env.SMTP_REMITENTE ?? 'no-responder@municipal-ai.local',
+    remitente: process.env.SMTP_REMITENTE ?? 'no-responder@muni-yau.local',
   },
   frontend: {
     origenesPermitidos: (process.env.ORIGENES_PERMITIDOS ?? 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080')

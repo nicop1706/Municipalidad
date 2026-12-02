@@ -1,9 +1,9 @@
 {
-  "name": "municipal-ai-frontend",
+  "name": "muni-yau-frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Interfaz web de MUNICIPAL AI",
+  "description": "Interfaz web de Municipalidad de Yau",
   "scripts": {
     "desarrollo": "vite",
     "compilar": "tsc --noEmit -p tsconfig.json && vite build",

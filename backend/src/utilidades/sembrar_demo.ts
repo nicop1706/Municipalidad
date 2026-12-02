@@ -1,5 +1,5 @@
 /**
- * Datos de demostración de MUNICIPAL AI.
+ * Datos de demostración de Municipalidad de Yau.
  * TODOS los registros creados aquí son SINTÉTICOS (es_sintetico = 1): nombres, documentos y trámites ficticios.
  * No representan información oficial de ninguna municipalidad.
  */

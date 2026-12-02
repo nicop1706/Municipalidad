@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Crea .env con contraseñas aleatorias (solo si no existe) y levanta MUNICIPAL AI.
+# Crea .env con contraseñas aleatorias (solo si no existe) y levanta Municipalidad de Yau.
 set -e
 cd "$(dirname "$0")"
 if [ ! -f .env ]; then

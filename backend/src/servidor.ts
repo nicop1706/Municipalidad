@@ -26,7 +26,7 @@ async function iniciar() {
   if (entorno.demostracion.sembrar) await sembrarDemostracion();
 
   const app = crearAplicacion();
-  const servidor = app.listen(entorno.puerto, () => console.log(`[inicio] API MUNICIPAL AI escuchando en el puerto ${entorno.puerto}`));
+  const servidor = app.listen(entorno.puerto, () => console.log(`[inicio] API Municipalidad de Yau escuchando en el puerto ${entorno.puerto}`));
 
   // La parte de la demostración que depende del motor de ML se completa en segundo plano.
   if (entorno.demostracion.sembrar) completarDemostracionML().catch((e) => console.error('[demo] error en segundo plano', e));

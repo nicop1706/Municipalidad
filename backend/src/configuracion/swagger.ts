@@ -94,7 +94,7 @@ export function construirEspecificacion(montajes: Montaje[]) {
   return {
     openapi: '3.0.3',
     info: {
-      title: 'MUNICIPAL AI - API REST',
+      title: 'Municipalidad de Yau - API REST',
       version: '1.0.0',
       description: 'Sistema inteligente de gestión documental, trámites administrativos y selección de currículos mediante Machine Learning. Los resultados de ML son de apoyo y no sustituyen decisiones humanas.',
     },

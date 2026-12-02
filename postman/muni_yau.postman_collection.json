@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "MUNICIPAL AI — API",
+    "name": "Municipalidad de Yau — API",
     "description": "Colección generada desde el OpenAPI del backend (/api/documentacion.json). Primero ejecute «POST /autenticacion/iniciar-sesion»: guarda el token en la colección. Usuarios de demostración (datos sintéticos): *@demo.local con la contraseña de CONTRASENA_DEMO.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

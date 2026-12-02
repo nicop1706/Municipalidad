@@ -1,4 +1,4 @@
-# Manual de instalación — MUNICIPAL AI
+# Manual de instalación — Municipalidad de Yau
 
 ## 1. Requisitos
 * Docker Engine 24+ y Docker Compose v2.
@@ -45,7 +45,7 @@ docker compose exec backend node dist/utilidades/respaldo.js
 docker compose cp backend:/app/almacenamiento/respaldos ./respaldos
 ```
 Respalde también el volumen `almacenamiento` (documentos y currículos). Restauración de la base:
-`docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" municipal_ai' < respaldos/respaldo-XXXX.sql`.
+`docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" muni_yau' < respaldos/respaldo-XXXX.sql`.
 
 ## 7. Seguridad en producción
 * Publique el sitio detrás de HTTPS (proxy inverso o balanceador) y ajuste `ORIGENES_PERMITIDOS` y `URL_PUBLICA_FRONTEND`.

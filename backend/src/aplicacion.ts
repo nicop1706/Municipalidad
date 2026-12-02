@@ -96,7 +96,7 @@ export function crearAplicacion(): Express {
 
   const especificacion = construirEspecificacion([...montajesPublicos, ...montajesProtegidos]);
   app.get('/api/documentacion.json', (_req, res) => res.json(especificacion));
-  app.use('/api/documentacion', swaggerUi.serve, swaggerUi.setup(especificacion, { customSiteTitle: 'MUNICIPAL AI - API' }));
+  app.use('/api/documentacion', swaggerUi.serve, swaggerUi.setup(especificacion, { customSiteTitle: 'Municipalidad de Yau - API' }));
 
   for (const m of montajesPublicos) app.use(m.prefijo, m.router);
 

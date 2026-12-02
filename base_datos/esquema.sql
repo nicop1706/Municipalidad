@@ -1,5 +1,5 @@
 -- =====================================================================
--- MUNICIPAL AI - Esquema relacional MySQL 8
+-- Municipalidad de Yau - Esquema relacional MySQL 8
 -- Sistema de Gestión Documental, Trámites y Selección de Currículos
 -- Todas las sentencias son idempotentes (IF NOT EXISTS).
 -- =====================================================================

@@ -18,7 +18,7 @@ def url_base_datos() -> str:
     """URL SQLAlchemy de MySQL a partir de las variables de entorno."""
     servidor = os.environ.get("BD_SERVIDOR", "localhost")
     puerto = os.environ.get("BD_PUERTO", "3306")
-    nombre = os.environ.get("BD_NOMBRE", "municipal_ai")
+    nombre = os.environ.get("BD_NOMBRE", "muni_yau")
     usuario = os.environ.get("BD_USUARIO", "muni")
     contrasena = os.environ.get("BD_CONTRASENA", "")
     from urllib.parse import quote_plus

@@ -1,5 +1,5 @@
 -- =====================================================================
--- MUNICIPAL AI - Datos iniciales de catálogo (no son datos de demostración)
+-- Municipalidad de Yau - Datos iniciales de catálogo (no son datos de demostración)
 -- Roles, permisos, áreas, categorías de trámites, habilidades y parámetros.
 -- Los usuarios y los datos de demostración los genera `npm run sembrar`
 -- porque las contraseñas deben guardarse con hash bcrypt.

@@ -1,4 +1,4 @@
-# Manual de usuario — MUNICIPAL AI
+# Manual de usuario — Municipalidad de Yau
 
 Todo el sistema está en español. Los datos de demostración son **sintéticos**. Las sugerencias del sistema **no sustituyen la decisión de las personas**.
 
